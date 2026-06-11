@@ -1,0 +1,12 @@
+{
+  "id": "com.tvdiy.lab",
+  "version": "0.1.0",
+  "vendor": "tv-diy",
+  "type": "web",
+  "main": "index.html",
+  "title": "TV-DIY Lab",
+  "icon": "icon.png",
+  "bgColor": "#101418",
+  "resolution": "1920x1080",
+  "disableBackHistoryAPI": true
+}

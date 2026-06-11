@@ -1,0 +1,6 @@
+out/
+*.ipk
+*.wic
+*.tar.bz2
+app/icon.png
+

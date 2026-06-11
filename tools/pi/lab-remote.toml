@@ -1,0 +1,28 @@
+# rc keymap template for the lab IR remote (docs/03-ir-remote.md).
+#
+# 1. Discover your remote's scancodes:  ir-keytable -p nec -t   (press buttons)
+# 2. Replace the 0x?? placeholders below with the observed scancodes.
+# 3. Load:    ir-keytable -w /etc/rc_keymaps/lab-remote.toml
+# 4. Verify in the app's key-probe screen (digit 2) what WAM receives.
+#    If BACK doesn't arrive in the app, switch KEY_BACK -> KEY_ESC (the app
+#    accepts keyCode 461 and 27).
+# 5. Persist with a oneshot systemd unit running:
+#      ExecStart=/usr/bin/ir-keytable -p nec -w /etc/rc_keymaps/lab-remote.toml
+
+[[protocols]]
+name = "lab-remote"
+protocol = "nec"
+variant = "nec"
+
+[protocols.scancodes]
+0x00 = "KEY_UP"
+0x01 = "KEY_DOWN"
+0x02 = "KEY_LEFT"
+0x03 = "KEY_RIGHT"
+0x04 = "KEY_ENTER"
+0x05 = "KEY_BACK"      # fallback candidates: KEY_ESC, KEY_BACKSPACE
+0x06 = "KEY_1"         # lab app: player screen
+0x07 = "KEY_2"         # lab app: key probe
+0x08 = "KEY_3"         # lab app: bench
+0x09 = "KEY_M"         # unmute
+0x0a = "KEY_S"         # seek +30s

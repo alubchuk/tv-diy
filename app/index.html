@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>TV-DIY Lab</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div id="screen-player" class="screen">
+    <video id="video"></video>
+    <pre id="stats" class="overlay mono"></pre>
+    <div id="tiles"></div>
+  </div>
+
+  <div id="screen-keyprobe" class="screen hidden">
+    <h1>Key probe</h1>
+    <table id="keylog" class="mono">
+      <thead><tr><th>type</th><th>key</th><th>code</th><th>keyCode</th><th>repeat</th><th>&Delta;t&nbsp;ms</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div id="screen-bench" class="screen hidden">
+    <h1>Bench <span id="bench-status" class="mono"></span></h1>
+    <table id="bench-table" class="mono">
+      <thead><tr><th>kernel</th><th>reps&nbsp;ms</th><th>median&nbsp;ms</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p id="bench-summary" class="mono"></p>
+    <p class="hint">OK / Enter = run</p>
+  </div>
+
+  <div id="hintbar" class="mono">1 player &middot; 2 key probe &middot; 3 bench &middot; &larr;&rarr; tiles &middot; OK select &middot; M unmute &middot; S seek+30</div>
+
+  <script src="js/keyprobe.js"></script>
+  <script src="js/bench.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+# config.txt fragments for the webOS OSE boot (FAT) partition.
+# Append the blocks you need; keep two card profiles (cpu-cal / mem-lab),
+# see docs/05-calibration.md.
+
+# --- serial console (USB-UART on GPIO14/15, physical pins 8/10) -------------
+enable_uart=1
+# If no console output appears, also append to cmdline.txt (same partition,
+# single line):  console=serial0,115200
+
+# --- IR receiver on GPIO18 (physical pin 12) --------------------------------
+dtoverlay=gpio-ir,gpio_pin=18
+
+# --- CPU calibration: fixed clock (docs/05) ---------------------------------
+# arm_boost=0 disables the Pi 4 firmware boost (1.5 -> 1.8 GHz on later
+# firmware); arm_freq then caps the clock. Pin the governor at runtime with
+# pin-perf.sh so the CPU sits at exactly arm_freq.
+arm_boost=0
+arm_freq=700        # starting guess; replace with your calibrated value
+
+# Alternative to the runtime governor pin: force_turbo=1 makes the firmware
+# hold arm_freq permanently (also pins core/V3D clocks). Pick one approach
+# and note it in run metadata.
+#force_turbo=1
+
+# --- mem-lab profile only: emulate TV-class RAM (docs/06 M) -----------------
+# Limits RAM visible to the OS. Do NOT combine with CPU-calibration runs.
+#total_mem=1024
